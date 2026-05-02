@@ -1,0 +1,134 @@
+<app-header></app-header>
+<app-menu></app-menu>
+<form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+  <h2>Perfil do Usuário</h2>
+
+  <!-- Avatar -->
+  <h3>Avatar</h3>
+  <input type="file" accept="image/*" (change)="onAvatarSelected($event)" />
+  <img *ngIf="avatarPreview" [src]="avatarPreview || '/img/default-avatar.png'" alt="Preview Avatar" class="avatar-preview" />
+
+
+  <!-- Nome e Sobrenome -->
+  <h3>Informações Pessoais</h3>
+  <div>
+    <label>Nome *</label>
+    <input formControlName="name" placeholder="Nome" />
+    <div *ngIf="profileForm.get('name')?.invalid && profileForm.get('name')?.touched">
+      O nome é obrigatório e deve ter pelo menos 2 caracteres.
+    </div>
+  </div>
+
+  <div>
+    <label>Sobrenome</label>
+    <input formControlName="lastname" placeholder="Sobrenome" />
+  </div>
+
+  <!-- Email -->
+  <div>
+    <label>Email *</label>
+    <input formControlName="email" placeholder="Email" />
+    <div *ngIf="profileForm.get('email')?.invalid && profileForm.get('email')?.touched">
+      Informe um email válido.
+    </div>
+  </div>
+
+  <!-- Telefone -->
+  <div>
+    <label>Telefone</label>
+    <input formControlName="phone" placeholder="Telefone" />
+    <div *ngIf="profileForm.get('phone')?.invalid && profileForm.get('phone')?.touched">
+      O telefone deve conter apenas números (10 a 15 dígitos).
+    </div>
+  </div>
+
+  <!-- Data de Nascimento -->
+  <div>
+    <label>Data de Nascimento</label>
+    <input type="date" formControlName="birthDate" />
+  </div>
+
+  <!-- Profissional -->
+  <h3>Informações Profissionais</h3>
+  <div>
+    <label>Ocupação</label>
+    <input formControlName="occupation" placeholder="Ocupação" />
+  </div>
+  <div>
+    <label>Empresa</label>
+    <input formControlName="company" placeholder="Empresa" />
+  </div>
+  <div>
+    <label>Renda Mensal</label>
+    <input type="number" formControlName="monthlyIncome" placeholder="Renda Mensal" />
+    <div *ngIf="profileForm.get('monthlyIncome')?.invalid && profileForm.get('monthlyIncome')?.touched">
+      A renda deve ser um número positivo.
+    </div>
+  </div>
+  <div>
+    <label>Dependentes</label>
+    <input type="number" formControlName="dependents" placeholder="Dependentes" />
+  </div>
+
+  <!-- Financeiro -->
+  <h3>Metas Financeiras</h3>
+  <div>
+    <label>Orçamento Mensal</label>
+    <input type="number" formControlName="monthlyBudget" placeholder="Orçamento Mensal" />
+  </div>
+  <div>
+    <label>Metas Financeiras</label>
+    <textarea formControlName="financialGoals" placeholder="Descreva suas metas"></textarea>
+  </div>
+  <div>
+    <label>Moeda</label>
+    <select formControlName="currency">
+      <option value="BRL">Real (BRL)</option>
+      <option value="USD">Dólar (USD)</option>
+      <option value="EUR">Euro (EUR)</option>
+    </select>
+  </div>
+
+  <!-- Notificações -->
+  <h3>Notificações</h3>
+  <label><input type="checkbox" formControlName="emailNotifications" /> Email</label>
+  <label><input type="checkbox" formControlName="pushNotifications" /> Push</label>
+  <label><input type="checkbox" formControlName="weeklyReports" /> Relatórios Semanais</label>
+  <label><input type="checkbox" formControlName="monthlyReports" /> Relatórios Mensais</label>
+
+  <!-- Interface -->
+  <h3>Interface</h3>
+  <div>
+    <label>Tema</label>
+    <select formControlName="theme">
+      <option value="light">Claro</option>
+      <option value="dark">Escuro</option>
+    </select>
+  </div>
+  <div>
+    <label>Idioma</label>
+    <select formControlName="language">
+      <option value="pt-BR">Português</option>
+      <option value="en-US">Inglês</option>
+    </select>
+  </div>
+
+  <button type="submit" [disabled]="profileForm.invalid">Salvar Perfil</button>
+</form>
+
+<!-- Alterar Senha -->
+<form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+  <h3>Alterar Senha</h3>
+  <input type="password" formControlName="currentPassword" placeholder="Senha Atual" />
+  <input type="password" formControlName="newPassword" placeholder="Nova Senha" />
+  <div *ngIf="passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched">
+    A senha deve ter 1 maiúscula, 1 número, 1 caractere especial e mínimo 6 caracteres.
+  </div>
+  <button type="submit" [disabled]="passwordForm.invalid">Alterar Senha</button>
+</form>
+
+<!-- Voltar -->
+<button (click)="toGoBack()">Voltar</button>
+
+<!-- Deletar Conta -->
+<button (click)="deleteAccount()">Deletar Conta</button>

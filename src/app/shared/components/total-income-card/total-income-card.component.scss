@@ -1,0 +1,26 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  width: 14.5rem;
+  height: 12.5rem;
+  background-color: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+.totalIncome-card p {
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: #444;
+  margin-bottom: 0.5rem;
+}
+.amount {
+  font-weight: 400;
+  margin: 0.5rem 0 0;
+  color: #000;
+}
+.fas {
+  color: #1e9e6a;
+  font-size: 24px;
+}

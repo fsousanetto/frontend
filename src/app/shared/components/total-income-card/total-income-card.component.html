@@ -1,0 +1,16 @@
+<section class="container">
+  <div class="card-container">
+    <div class="totalIncome-card">
+      <div class="totalIncome-text">
+        <p class="label">Total de Receitas</p>
+        <h2 class="amount" [class.loading]="loading">
+          <span *ngIf="!loading">{{ formattedIncome }}</span>
+          <span *ngIf="loading" class="loading-skeleton">Carregando...</span>
+        </h2>
+      </div>
+    </div>
+    <div class="totalIncome-image">
+      <i class="fas fa-arrow-up"></i>
+    </div>
+  </div>
+</section>
